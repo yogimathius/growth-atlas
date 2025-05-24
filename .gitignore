@@ -33,6 +33,7 @@
 
 # IDE and editor files
 .vscode/
+.cursor/
 *.swp
 *.swo
 *~
