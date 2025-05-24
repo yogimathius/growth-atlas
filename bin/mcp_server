@@ -1,0 +1,23 @@
+#!/usr/bin/env ruby
+# typed: true
+# Growth Atlas MCP Server
+
+require_relative '../config/environment'
+require 'fast_mcp'
+
+# Load our MCP tools
+Dir[Rails.root.join('app/mcp/tools/*.rb')].each { |f| require f }
+
+# Create and configure the MCP server
+server = FastMcp::Server.new(
+  name: 'Growth Atlas',
+  version: '1.0.0'
+)
+
+# Register our tools
+server.register_tool(UserAnalysisTool)
+server.register_tool(KnowledgeGraphTool)
+server.register_tool(LearningPathTool)
+
+# Start the server
+server.start
