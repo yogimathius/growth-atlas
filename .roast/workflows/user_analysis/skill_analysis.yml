@@ -1,0 +1,110 @@
+name: "User Skill Analysis"
+description: "Analyze a user's skill profile and provide personalized insights and recommendations"
+model: "gpt-4o"
+api_provider: "openai"
+
+steps:
+  gather_user_data:
+    prompt: |
+      I need to analyze a user's skill profile in the Growth Atlas system.
+
+      Please use the analyze_user_skills tool to gather comprehensive data about the user.
+      Include recommendations in the analysis.
+
+      User ID: {{user_id}}
+    tools:
+      - analyze_user_skills
+    output: steps/gather_user_data/analysis.json
+
+  analyze_skill_patterns:
+    prompt: |
+      Based on the user skill data below, analyze patterns and provide insights:
+
+      {{workflow.gather_user_data.response}}
+
+      Please provide:
+      1. **Skill Distribution Analysis**: How are the user's skills distributed across levels?
+      2. **Strengths Identification**: What are their top 3 strongest areas?
+      3. **Growth Opportunities**: What are the biggest learning opportunities?
+      4. **Skill Balance**: Is their skill profile well-balanced or specialized?
+      5. **Learning Velocity**: Based on their spike ratings, which skills show the most potential for rapid growth?
+
+      Format your response as a structured analysis with clear sections.
+    output: steps/analyze_skill_patterns/insights.md
+
+  generate_growth_timeline:
+    prompt: |
+      Now let's look at the user's recent growth activity to understand their learning patterns.
+
+      Please use the get_user_growth_timeline tool to retrieve their recent growth events.
+      Look back 60 days to get a good picture of their activity.
+
+      User ID: {{user_id}}
+    tools:
+      - get_user_growth_timeline
+    output: steps/generate_growth_timeline/timeline.json
+
+  analyze_learning_patterns:
+    prompt: |
+      Based on the growth timeline data:
+
+      {{workflow.generate_growth_timeline.response}}
+
+      And the skill analysis:
+
+      {{workflow.analyze_skill_patterns.response}}
+
+      Please analyze the user's learning patterns:
+
+      1. **Learning Frequency**: How often do they record growth events?
+      2. **Learning Focus**: Are they focusing on specific areas or learning broadly?
+      3. **Progress Consistency**: Do they show consistent learning habits?
+      4. **Skill-Event Alignment**: Do their growth events align with their skill development?
+      5. **Learning Style Indicators**: What does their activity suggest about their learning preferences?
+
+      Provide actionable insights for improving their learning approach.
+    output: steps/analyze_learning_patterns/learning_analysis.md
+
+  generate_recommendations:
+    prompt: |
+      Now I'll generate personalized learning path recommendations.
+
+      Please use the generate_learning_path tool to create a customized learning path for this user.
+
+      User ID: {{user_id}}
+    tools:
+      - generate_learning_path
+    output: steps/generate_recommendations/learning_path.json
+
+  create_comprehensive_report:
+    prompt: |
+      Create a comprehensive skill analysis report combining all the insights gathered:
+
+      **User Skill Analysis**: {{workflow.analyze_skill_patterns.response}}
+
+      **Learning Pattern Analysis**: {{workflow.analyze_learning_patterns.response}}
+
+      **Recommended Learning Path**: {{workflow.generate_recommendations.response}}
+
+      Please create a well-structured report that includes:
+
+      ## Executive Summary
+      A brief overview of the user's current skill state and key recommendations.
+
+      ## Detailed Skill Analysis
+      Comprehensive breakdown of their skills, strengths, and areas for improvement.
+
+      ## Learning Pattern Insights
+      Analysis of their learning habits and suggestions for optimization.
+
+      ## Personalized Action Plan
+      Specific, actionable steps they can take to advance their skills.
+
+      ## Next Steps
+      Immediate actions they should consider taking.
+
+      Make the report engaging, actionable, and encouraging. Use markdown formatting for clarity.
+    output: steps/create_comprehensive_report/final_report.md
+
+variables:
+  user_id: "1" # Default user ID, can be overridden

@@ -1,0 +1,122 @@
+name: "Mentorship Opportunity Analysis"
+description: "Analyze mentorship opportunities and create personalized mentorship recommendations"
+model: "gpt-4o"
+api_provider: "openai"
+
+steps:
+  analyze_user_mentorship_needs:
+    prompt: |
+      Let's analyze mentorship opportunities for a specific user.
+
+      Please use the find_mentorship_opportunities tool to identify potential mentors for this user.
+
+      User ID: {{user_id}}
+    tools:
+      - find_mentorship_opportunities
+    output: steps/analyze_user_mentorship_needs/user_mentorship.json
+
+  analyze_overall_mentorship_landscape:
+    prompt: |
+      Now let's get a broader view of mentorship opportunities across the entire platform.
+
+      Please use the find_mentorship_opportunities tool without specifying a user to see all potential mentorship pairs.
+    tools:
+      - find_mentorship_opportunities
+    output: steps/analyze_overall_mentorship_landscape/global_mentorship.json
+
+  analyze_user_skills_for_context:
+    prompt: |
+      Let's get detailed information about the user's current skills to better understand their mentorship needs.
+
+      Please use the analyze_user_skills tool to get comprehensive skill data.
+      Include recommendations to understand their learning goals.
+
+      User ID: {{user_id}}
+    tools:
+      - analyze_user_skills
+    output: steps/analyze_user_skills_for_context/user_skills.json
+
+  create_mentorship_analysis:
+    prompt: |
+      Based on the mentorship data:
+
+      **User-Specific Mentorship Opportunities**: {{workflow.analyze_user_mentorship_needs.response}}
+
+      **User's Current Skills**: {{workflow.analyze_user_skills_for_context.response}}
+
+      **Overall Mentorship Landscape**: {{workflow.analyze_overall_mentorship_landscape.response}}
+
+      Please analyze the mentorship opportunities:
+
+      1. **Priority Mentorship Areas**: Which skills would benefit most from mentorship?
+      2. **Mentor Quality Assessment**: How well-matched are the potential mentors?
+      3. **Learning Impact Potential**: Which mentorship relationships could have the highest impact?
+      4. **Skill Gap Analysis**: What are the most significant gaps that mentorship could address?
+      5. **Mentorship Readiness**: Is the user ready to benefit from mentorship in these areas?
+
+      Provide specific recommendations for the most valuable mentorship connections.
+    output: steps/create_mentorship_analysis/mentorship_analysis.md
+
+  generate_personalized_recommendations:
+    prompt: |
+      Based on the mentorship analysis:
+
+      {{workflow.create_mentorship_analysis.response}}
+
+      Create personalized mentorship recommendations:
+
+      ## Top 3 Mentorship Opportunities
+      Rank the most valuable mentorship opportunities with specific reasoning.
+
+      ## Approach Strategy
+      How should the user approach potential mentors?
+
+      ## Learning Goals Alignment
+      How do these mentorship opportunities align with their learning goals?
+
+      ## Expected Outcomes
+      What should the user expect to gain from each mentorship relationship?
+
+      ## Alternative Learning Paths
+      If mentorship isn't available, what are alternative ways to learn these skills?
+
+      Make the recommendations actionable and encouraging.
+    output: steps/generate_personalized_recommendations/recommendations.md
+
+  create_mentorship_report:
+    prompt: |
+      Create a comprehensive mentorship opportunity report:
+
+      **Mentorship Analysis**: {{workflow.create_mentorship_analysis.response}}
+
+      **Personalized Recommendations**: {{workflow.generate_personalized_recommendations.response}}
+
+      **Supporting Data**:
+      - User Skills: {{workflow.analyze_user_skills_for_context.response}}
+      - Mentorship Opportunities: {{workflow.analyze_user_mentorship_needs.response}}
+
+      Please create a well-structured report that includes:
+
+      ## Executive Summary
+      Key mentorship opportunities and recommendations.
+
+      ## Current Skill Assessment
+      Overview of the user's current skill state and learning needs.
+
+      ## Mentorship Opportunities
+      Detailed analysis of available mentorship options.
+
+      ## Recommended Actions
+      Specific steps the user should take to pursue mentorship.
+
+      ## Success Metrics
+      How to measure the success of mentorship relationships.
+
+      ## Next Steps
+      Immediate actions the user can take.
+
+      Make the report encouraging and actionable, focusing on growth opportunities.
+    output: steps/create_mentorship_report/final_report.md
+
+variables:
+  user_id: "1" # Default user ID, can be overridden

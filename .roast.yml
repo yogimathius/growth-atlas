@@ -1,0 +1,24 @@
+default:
+  api_provider: openai
+  model: gpt-4o
+  parallel: true
+  log_level: info
+  instrumentation: true
+  max_tokens: 4000
+  temperature: 0.7
+
+development:
+  parallel: false
+  log_level: debug
+  temperature: 0.3
+
+test:
+  parallel: true
+  test_mode: true
+  model: gpt-3.5-turbo
+  temperature: 0.1
+
+production:
+  parallel: true
+  log_level: warn
+  max_tokens: 2000

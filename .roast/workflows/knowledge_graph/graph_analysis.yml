@@ -1,0 +1,116 @@
+name: "Knowledge Graph Analysis"
+description: "Analyze the knowledge graph structure, identify gaps, and suggest improvements"
+model: "gpt-4o"
+api_provider: "openai"
+
+steps:
+  analyze_overall_structure:
+    prompt: |
+      Let's start by analyzing the overall structure of the knowledge graph.
+
+      Please use the analyze_knowledge_connections tool to get a comprehensive view of the graph.
+    tools:
+      - analyze_knowledge_connections
+    output: steps/analyze_overall_structure/graph_overview.json
+
+  identify_isolated_nodes:
+    prompt: |
+      Now let's identify any isolated knowledge nodes that aren't connected to the main graph.
+
+      Please use the find_knowledge_gaps tool to find isolated nodes.
+    tools:
+      - find_knowledge_gaps
+    output: steps/identify_isolated_nodes/isolated_nodes.json
+
+  suggest_new_connections:
+    prompt: |
+      Let's find potential new connections that could strengthen the knowledge graph.
+
+      Please use the suggest_connections tool to identify promising connection opportunities.
+      Limit to the top 10 suggestions.
+    tools:
+      - suggest_connections
+    output: steps/suggest_new_connections/connection_suggestions.json
+
+  analyze_graph_health:
+    prompt: |
+      Based on the graph analysis data:
+
+      **Overall Structure**: {{workflow.analyze_overall_structure.response}}
+
+      **Isolated Nodes**: {{workflow.identify_isolated_nodes.response}}
+
+      **Connection Suggestions**: {{workflow.suggest_new_connections.response}}
+
+      Please analyze the health of the knowledge graph:
+
+      1. **Graph Density**: Is the graph well-connected or sparse?
+      2. **Knowledge Coverage**: Are there obvious gaps in knowledge areas?
+      3. **Connection Quality**: Do the existing connections make logical sense?
+      4. **Isolated Knowledge**: How significant is the isolated knowledge problem?
+      5. **Growth Opportunities**: What are the best opportunities for graph expansion?
+
+      Provide specific recommendations for improving the graph structure.
+    output: steps/analyze_graph_health/health_analysis.md
+
+  generate_improvement_plan:
+    prompt: |
+      Based on the graph health analysis:
+
+      {{workflow.analyze_graph_health.response}}
+
+      Create a comprehensive improvement plan for the knowledge graph:
+
+      ## Priority Actions
+      List the most important actions to take immediately.
+
+      ## Connection Strategy
+      Specific recommendations for which nodes to connect and why.
+
+      ## Knowledge Gap Filling
+      Suggestions for new knowledge nodes that should be added.
+
+      ## Community Engagement
+      How to encourage users to contribute to graph improvement.
+
+      ## Metrics to Track
+      Key metrics to monitor graph health over time.
+
+      Make the plan actionable with specific steps and priorities.
+    output: steps/generate_improvement_plan/improvement_plan.md
+
+  create_graph_report:
+    prompt: |
+      Create a comprehensive knowledge graph analysis report:
+
+      **Graph Health Analysis**: {{workflow.analyze_graph_health.response}}
+
+      **Improvement Plan**: {{workflow.generate_improvement_plan.response}}
+
+      **Raw Data Summary**:
+      - Overall Structure: {{workflow.analyze_overall_structure.response}}
+      - Isolated Nodes: {{workflow.identify_isolated_nodes.response}}
+      - Connection Suggestions: {{workflow.suggest_new_connections.response}}
+
+      Please create a well-structured report that includes:
+
+      ## Executive Summary
+      Key findings and top recommendations.
+
+      ## Graph Structure Analysis
+      Detailed analysis of the current graph state.
+
+      ## Identified Issues
+      Problems that need to be addressed.
+
+      ## Recommended Actions
+      Specific steps to improve the graph.
+
+      ## Implementation Timeline
+      Suggested timeline for implementing improvements.
+
+      ## Success Metrics
+      How to measure the success of improvements.
+
+      Use markdown formatting and make it suitable for stakeholders.
+    output: steps/create_graph_report/final_report.md

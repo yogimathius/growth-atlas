@@ -1,0 +1,36 @@
+name: "Simple Analysis Test"
+description: "Test basic functionality of Growth Atlas tools"
+model: "gpt-4o"
+api_provider: "openai"
+
+steps:
+  test_user_skills:
+    prompt: |
+      Let's test our user analysis tools.
+
+      Please use the analyze_user_skills tool to analyze user 7's skills.
+
+      User ID: 7
+    tools:
+      - analyze_user_skills
+    output: steps/test_user_skills/skills.json
+
+  test_knowledge_graph:
+    prompt: |
+      Now let's test the knowledge graph analysis.
+
+      Please use the analyze_knowledge_connections tool to get an overview of the knowledge graph.
+    tools:
+      - analyze_knowledge_connections
+    output: steps/test_knowledge_graph/graph.json
+
+  simple_analysis:
+    prompt: |
+      Based on the tool outputs:
+
+      User Skills: {{workflow.test_user_skills.response}}
+
+      Knowledge Graph: {{workflow.test_knowledge_graph.response}}
+
+      Please provide a brief summary of what we learned about user 7 and the knowledge graph structure.
+    output: steps/simple_analysis/summary.txt
