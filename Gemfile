@@ -45,7 +45,7 @@ gem "sorbet-runtime", "~> 0.5.12123"
 
 gem "tapioca", "~> 0.16.11", :group => :development
 
-gem "jwt", "~> 2.10"
+gem "jwt", "~> 3.0"
 gem "bcrypt", "~> 3.1"
 
 gem "rspec-rails", "~> 8.0", :groups => [:development, :test]
