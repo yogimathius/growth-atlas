@@ -41,7 +41,7 @@ end
 gem "graphql", "~> 2.1"
 
 gem "sorbet", "~> 0.5.12123"
-gem "sorbet-runtime", "~> 0.5.12123"
+gem "sorbet-runtime", "~> 0.5.12371"
 
 gem "tapioca", "~> 0.16.11", :group => :development
 
