@@ -49,7 +49,7 @@ gem "jwt", "~> 2.10"
 gem "bcrypt", "~> 3.1"
 
 gem "rspec-rails", "~> 8.0", :groups => [:development, :test]
-gem "factory_bot_rails", "~> 6.4", :groups => [:development, :test]
+gem "factory_bot_rails", "~> 6.5", :groups => [:development, :test]
 
 gem "faker", "~> 3.5", :group => :test
 gem "webmock", "~> 3.25", :group => :test
