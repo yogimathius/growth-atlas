@@ -57,7 +57,7 @@ gem "simplecov", "~> 0.22.0", :group => :test
 
 gem "graphql-docs", "~> 5.2", :group => :development
 
-gem "roast-ai", "~> 0.1.7"
+gem "roast-ai", "~> 0.4.8"
 
 gem "fast-mcp", "~> 1.4"
 
