@@ -59,6 +59,6 @@ gem "graphql-docs", "~> 5.2", :group => :development
 
 gem "roast-ai", "~> 0.1.7"
 
-gem "fast-mcp", "~> 1.4"
+gem "fast-mcp", "~> 1.6"
 
 gem "graphiql-rails", "~> 1.10", :group => :development
