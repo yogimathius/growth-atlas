@@ -38,7 +38,7 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 end
 
-gem "graphql", "~> 2.1"
+gem "graphql", "~> 2.5"
 
 gem "sorbet", "~> 0.5.12123"
 gem "sorbet-runtime", "~> 0.5.12123"
